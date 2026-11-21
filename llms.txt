@@ -1,6 +1,6 @@
 # Mad Lad Studios
 
-> Free browser-based games for kids ages 2–6. No downloads, no ads tracking, no accounts required. All games run in-browser with HTML5/JavaScript.
+> Free browser-based games for kids ages 2–6. No downloads, no ads, no accounts required. All games run in-browser with HTML5/JavaScript. The site uses Plausible, a privacy-friendly analytics tool that collects no personal data.
 
 ## About
 
