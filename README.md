@@ -6,7 +6,7 @@ Jumping cars, collector crabs, fire trucks, and more!
 
 ## How to Play
 
-1. Open any of the HTML files in your browser (e.g., `mad-car-game.html`) or visit [madladstudios.com](https://madladstudios.com/).
+1. Open any of the HTML files in your browser (e.g., `firetruck-game.html`) or visit [madladstudios.com](https://madladstudios.com/).
 2. Follow the on-screen instructions for controls and gameplay.
 3. Enjoy!
 
