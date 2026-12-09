@@ -36,3 +36,16 @@ build step.
 - `llms.txt` claims must be true: it says no ads/no tracking, and Plausible is
   the only analytics installed — keep that accurate or fix the wording.
 - Default branch is `master`.
+
+## Sitekeeper handoff notes (2026-12-09)
+
+- llms.txt analytics wording is owner-sensitive: it currently says no tracking while
+  Plausible loads on every page. Accurate wording ("privacy-friendly Plausible, no ad
+  tracking") was drafted but never approved — do not reword analytics claims in llms.txt
+  without the owner.
+- The canvas gotcha mirrors rob-toys and has bitten here twice: generic canvas /
+  `.game-container { max-width:none !important }` rules blanked Letter Trace (rob-toys)
+  and pushed 800px canvases offscreen on 3 of these games (fixed 2026-12-02). Keep
+  styles scoped to #gameCanvas.
+- The 2026-12-02 re-audit was clean apart from the above; prior fixes hold (no AdSense
+  anywhere, sitemap's 32 URLs live, Drag Race naming consistent).
