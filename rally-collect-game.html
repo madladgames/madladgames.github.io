@@ -176,6 +176,20 @@ body { background: #1a1a2e; overflow: hidden; font-family: 'Segoe UI', Tahoma, s
 }
 #notification.show { opacity: 1; }
 
+#repair-tip {
+  position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: rgba(180,30,30,0.92); color: #fff; padding: 12px 26px;
+  border-radius: 20px; font-size: 22px; font-weight: bold;
+  border: 2px solid rgba(255,255,255,0.4);
+  pointer-events: none;
+  animation: repair-pulse 1s ease-in-out infinite;
+}
+#repair-tip.hidden { display: none; }
+@keyframes repair-pulse {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.07); }
+}
+
 .back-btn {
   position: absolute; top: 15px; left: 15px;
   background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
@@ -222,6 +236,7 @@ body { background: #1a1a2e; overflow: hidden; font-family: 'Segoe UI', Tahoma, s
   <div id="minimap"></div>
 
   <div id="notification"></div>
+  <div id="repair-tip" class="hidden">🔧 Car broken! Press 9 to repair</div>
 
   <!-- MAIN MENU -->
   <div id="main-menu" class="menu-screen">
@@ -1581,7 +1596,8 @@ function createPhotoCollectible(x, z) {
 function gameLoop() {
   if (!gameRunning) return;
   requestAnimationFrame(gameLoop);
-  
+  updateRepairTip();
+
   if (gamePaused) return;
 
   const delta = Math.min(clock.getDelta(), 0.05);
@@ -1912,7 +1928,7 @@ function repairTruck() {
   carMesh.position.set(carX, 0, carZ);
   carMesh.rotation.y = carAngle;
   scene.add(carMesh);
-  showNotification('🔧 Truck repaired!');
+  showNotification('🔧 Car repaired!');
   playCollectSound(500, 0.2);
   try {
     const ctx = getAudioCtx();
@@ -2181,6 +2197,7 @@ function finishRace() {
   if (lapComplete) return;
   lapComplete = true;
   gameRunning = false;
+  updateRepairTip();
 
   const courseId = GameState.selectedCourse;
   const allLetters = courseLettersCollected.length === 5;
@@ -2293,6 +2310,12 @@ function resetRallyHUD() {
   });
 }
 
+function updateRepairTip() {
+  const el = document.getElementById('repair-tip');
+  if (!el) return;
+  el.classList.toggle('hidden', !(truckBroken && gameRunning && !gamePaused));
+}
+
 function showNotification(text) {
   const el = document.getElementById('notification');
   el.textContent = text;
@@ -2313,6 +2336,7 @@ function showMainMenu() {
   document.getElementById('main-menu').classList.remove('hidden');
   document.getElementById('hud').classList.add('hidden');
   gameRunning = false;
+  updateRepairTip();
 }
 
 function showCourseSelect() {
